@@ -1,26 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Report Summarization </title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summarization Result</title>
+
+  <!-- Bootstrap & Fonts -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='summarize.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h1>Text Summarization </h1>
-        <div class="card">
-            <div class="card-body">
-                <p><strong>Patient Name:</strong> {{ patient_name }}</p>
-                <p><strong>Doctor Name:</strong> {{ doctor_name }}</p>
-                <p><strong>Date:</strong> {{ date }}</p>
-                <p><strong>Summary:</strong></p>
-                <p>{{ summary }}</p>
-            </div>
+
+  <!-- Animated Gradient Background -->
+  <div class="gradient-bg"></div>
+
+  <div class="container">
+    <div class="result-card animate-fadein">
+
+      <!-- Header Section -->
+      <div class="header-section">
+        <i class="fas fa-clipboard-check"></i>
+        <h2>Summarization Result</h2>
+        <p>Your medical report has been successfully summarized ✅</p>
+      </div>
+
+      <!-- Patient & Doctor Info -->
+      <div class="info-section">
+        <div class="info-item">
+          <i class="fas fa-user"></i>
+          <span><strong>Patient Name:</strong> {{ patient_name }}</span>
         </div>
-        <a href="/" class="btn btn-primary mt-4">Summarize another text</a>
+        <div class="info-item">
+          <i class="fas fa-user-md"></i>
+          <span><strong>Doctor Name:</strong> {{ doctor_name }}</span>
+        </div>
+        <div class="info-item">
+          <i class="fas fa-calendar-alt"></i>
+          <span><strong>Date:</strong> {{ date }}</span>
+        </div>
+      </div>
+
+      <!-- Summary Section -->
+      <div class="summary-section">
+        <h4><i class="fas fa-file-alt"></i> Summary</h4>
+        <p>{{ summary }}</p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-area text-center">
+        <a href="/" class="btn btn-gradient"><i class="fas fa-arrow-left"></i> Back to Form</a>
+        <a href="{{ url_for('download_summary_pdf') }}" class="btn btn-outline btn-download">
+          <i class="fas fa-download"></i> Download PDF
+        </a>
+      </div>
     </div>
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MedSummarize | Empowering Smarter Healthcare Decisions</p>
+  </footer>
+
 </body>
 </html>
